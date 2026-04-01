@@ -23,6 +23,7 @@
 import { User } from './user.model';
 import { IUser } from "./user.interface";
 
+
 const createUser = async (payload: Partial<IUser>) => {
 
   const { name, email } = payload;
@@ -35,6 +36,15 @@ const createUser = async (payload: Partial<IUser>) => {
   return user;
 };
 
+
+const getAllUsers = async () => {
+  const users = await User.find({})
+  return users;
+}
+
+
+
 export const UserServices = {
-    createUser
+    createUser,
+    getAllUsers,
 }

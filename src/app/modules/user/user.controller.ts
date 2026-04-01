@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import { NextFunction } from 'express';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-require-imports */
 // /* eslint-disable @typescript-eslint/no-require-imports */
@@ -42,9 +44,13 @@ import { Request, Response } from "express";
 import httpStatus from "http-status-codes";
 //import userModel = require("./user.model");
 import { UserServices } from "./user.service";
+import AppError from '../../errorHelpers/AppError';
+import ca from 'zod/v4/locales/ca.js';
 
-const createUser = async (req: Request, res: Response) => {
+const createUser = async (req: Request, res: Response, next: NextFunction) => {
   try {
+
+    throw new AppError(httpStatus.BAD_REQUEST, "This is a custom error from user.controller.ts file for testing the global error handler")
 
 const user = await UserServices.createUser(req.body);
 
@@ -55,15 +61,26 @@ const user = await UserServices.createUser(req.body);
     });
   } catch (err: any) {
     console.log(err);
-    res.status(httpStatus.BAD_REQUEST).json({
-      message: `Something Went Wrong ${err.message}`,
-      err,
-    });
+    next(err);
   }
 };
 
+
+
+const getAllUsers = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const users = await UserServices.getAllUsers();
+    return users;
+  } catch (err: any) {
+    console.log(err);
+    next(err);
+  }
+}
+
+
 export const userController = {
   createUser,
+  getAllUsers,
 };
 
 

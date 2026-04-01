@@ -1,3 +1,7 @@
+//import { httpStatus, NOT_FOUND } from 'http-status-codes';
+/* eslint-disable @typescript-eslint/no-empty-function */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 // import { Server } from "http";
 // import express from "express";
 // import mongoose from "mongoose"
@@ -45,10 +49,15 @@
 
 
 
-import express, { Request, Response } from "express";
+import express, { NextFunction, Request, Response } from "express";
 //import { userRoutes } from "./app/modules/user/user.route";
 import cors from "cors";
 import { router } from "./app/routes";
+import { success } from "zod";
+import { envVars } from "./app/config/env";
+import { globalErrorHandler } from "./app/middlewares/globalErrorHandler";
+import { StatusCodes } from "http-status-codes";
+import notFound from "./app/middlewares/notFound";
 
 const app = express();
 
@@ -65,5 +74,11 @@ app.get("/", (req: Request, res: Response) => {
     message: "Welcome to the Tour Management System Backend",
   });
 });
+
+
+app.use(globalErrorHandler);
+
+app.use(notFound);
+
 
 export default app;
